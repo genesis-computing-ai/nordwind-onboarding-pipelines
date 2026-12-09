@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: NORDWIND_OUTDOOR_SHOP_3_BRONZE
+    description: Every file of each Nordwind feed as it arrived, every column as text, loaded by the pipeline's own COPY INTO.
+    tables:
+      - name: customers_raw
+        identifier: CUSTOMERS_RAW
+      - name: articles_raw
+        identifier: ARTICLES_RAW
+      - name: orders_raw
+        identifier: ORDERS_RAW
