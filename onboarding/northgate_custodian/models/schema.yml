@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: accounts
+    description: One row per custodian account held at BrightRiver Custody for Northgate Bank, Wealth division. Key ACCOUNT_ID.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: ACCOUNT_ID
+        data_type: varchar
+        description: BrightRiver account number, trimmed and upper case. Primary key.
+        constraints: [{type: not_null}]
+      - name: CLIENT_ACCOUNT_REF
+        data_type: varchar
+        description: Northgate account number given at account opening (custodian.json).
+      - name: ACCOUNT_NAME
+        data_type: varchar
+        description: Account title. Personal data, it can name a household.
+      - name: ACCOUNT_TYPE
+        data_type: varchar
+        description: Account category, one of INDIVIDUAL, JOINT, TRUST, IRA, ROTH_IRA or CORPORATE.
+      - name: BASE_CCY
+        data_type: varchar(3)
+        description: ISO 4217 currency the account is reported in.
+      - name: OPEN_DATE
+        data_type: date
+        description: Date the account was opened.
+      - name: ADVISOR_CODE
+        data_type: varchar
+        description: Code of the advisor assigned to the account.
+      - name: ACCOUNT_STATUS
+        data_type: varchar
+        description: Account status as the custodian sends it (OPEN).
+      - name: AS_OF_DATE
+        data_type: date
+        description: Business date the export describes.
+      - name: EXPORTED_AT
+        data_type: timestamp_tz
+        description: When the custodian exported the file (UTC).
+      - name: SOURCE_NAME
+        data_type: varchar
+        description: Always northgate_custodian.
+      - name: SOURCE_FILE
+        data_type: varchar
+        description: Name of the file the row came from.
+      - name: LOADED_AT
+        data_type: timestamp_tz
+        description: When the pipeline loaded that file.
+
+  - name: securities
+    description: One row per security, identified by its ISIN. Key ISIN.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: ISIN
+        data_type: varchar
+        description: ISIN, trimmed and upper case. Primary key; names one security.
+        constraints: [{type: not_null}]
+      - name: SECURITY_ID
+        data_type: varchar
+        description: BrightRiver security number.
+      - name: CUSIP
+        data_type: varchar
+        description: CUSIP as sent. It may be shared by more than one security.
+      - name: CUSIP_SHARED_FLAG
+        data_type: boolean
+        description: True when another security carries the same CUSIP, for review.
+      - name: SECURITY_NAME
+        data_type: varchar
+        description: Security name.
+      - name: ISSUER_NAME
+        data_type: varchar
+        description: Issuer name.
+      - name: ASSET_CLASS
+        data_type: varchar
+        description: Asset class code as sent.
+      - name: COUNTRY
+        data_type: varchar(2)
+        description: ISO 3166 country code.
+      - name: PRICE_CCY
+        data_type: varchar(3)
+        description: ISO 4217 currency of the security's price.
+      - name: AS_OF_DATE
+        data_type: date
+        description: Business date the export describes.
+      - name: EXPORTED_AT
+        data_type: timestamp_tz
+        description: When the custodian exported the file (UTC).
+      - name: SOURCE_NAME
+        data_type: varchar
+        description: Always northgate_custodian.
+      - name: SOURCE_FILE
+        data_type: varchar
+        description: Name of the file the row came from.
+      - name: LOADED_AT
+        data_type: timestamp_tz
+        description: When the pipeline loaded that file.
+
+  - name: positions
+    description: One row per holding of one security in one account. Key ACCOUNT_ID, ISIN.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: ACCOUNT_ID
+        data_type: varchar
+        description: Account holding the position. Refers to ACCOUNTS.ACCOUNT_ID.
+        constraints: [{type: not_null}]
+      - name: ISIN
+        data_type: varchar
+        description: Security held. Refers to SECURITIES.ISIN.
+        constraints: [{type: not_null}]
+      - name: SECURITY_ID
+        data_type: varchar
+        description: BrightRiver security number.
+      - name: CUSIP
+        data_type: varchar
+        description: CUSIP as sent.
+      - name: CUSIP_SHARED_FLAG
+        data_type: boolean
+        description: The security's shared-CUSIP flag, carried on its positions.
+      - name: QUANTITY
+        data_type: number(38,6)
+        description: Units held.
+      - name: PRICE
+        data_type: number(38,6)
+        description: Price per unit in PRICE_CCY.
+      - name: PRICE_CCY
+        data_type: varchar(3)
+        description: ISO 4217 currency of the price.
+      - name: FX_RATE_TO_USD
+        data_type: number(38,6)
+        description: Rate from PRICE_CCY to USD.
+      - name: MARKET_VALUE_USD
+        data_type: number(38,2)
+        description: Market value in USD.
+      - name: AS_OF_DATE
+        data_type: date
+        description: Business date the export describes.
+      - name: EXPORTED_AT
+        data_type: timestamp_tz
+        description: When the custodian exported the file (UTC).
+      - name: SOURCE_NAME
+        data_type: varchar
+        description: Always northgate_custodian.
+      - name: SOURCE_FILE
+        data_type: varchar
+        description: Name of the file the row came from.
+      - name: LOADED_AT
+        data_type: timestamp_tz
+        description: When the pipeline loaded that file.

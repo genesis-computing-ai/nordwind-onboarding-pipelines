@@ -1,0 +1,28 @@
+name: northgate_custodian
+profile: northgate_custodian
+config-version: 2
+version: "1.0.0"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  source_name: northgate_custodian
+  # Owner decisions (OWNER_DECISIONS.md), kept visible as configuration:
+  #  - ISIN identifies a security; a CUSIP shared by more than one ISIN is flagged for review.
+  #  - Account types sent in another case are read as their upper-case type.
+  # Every timestamp the custodian sends carries its zone (Z), so no source time zone is needed.
+  drop_stage: ANALYTICS_DEV.PIPELINES.NORTHGATE_CUSTODIAN_DROP
+  prod_drop_stage: PIPELINES.NORTHGATE_CUSTODIAN_DROP
+  file_format: PIPELINES.NORTHGATE_CUSTODIAN_CSV
+  file_patterns:
+    brightriver_accounts_raw: '.*brightriver_accounts_[0-9]{4}-[0-9]{2}-[0-9]{2}[.]csv'
+    brightriver_positions_raw: '.*brightriver_positions_[0-9]{4}-[0-9]{2}-[0-9]{2}[.]csv'
+    brightriver_securities_raw: '.*brightriver_securities_[0-9]{4}-[0-9]{2}-[0-9]{2}[.]csv'
+
+models:
+  northgate_custodian:
+    +persist_docs:
+      relation: true
+      columns: true

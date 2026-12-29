@@ -1,0 +1,19 @@
+northgate_custodian:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ''
+      user: ''
+      role: GENESIS_SVC_ROLE
+      warehouse: XSMALL
+      database: ANALYTICS_DEV
+      schema: NORTHGATE_CUSTODIAN
+    prod:
+      type: snowflake
+      account: ''
+      user: ''
+      role: GENESIS_SVC_ROLE
+      warehouse: XSMALL
+      database: ANALYTICS
+      schema: NORTHGATE_CUSTODIAN
