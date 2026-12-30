@@ -50,11 +50,11 @@ models:
       - {name: SECURITY_ID, data_type: varchar(20), description: "BrightRiver's own security number"}
       - {name: CUSIP, data_type: varchar(9), description: "CUSIP as sent"}
       - {name: CUSIP_REVIEW_FLAG, data_type: boolean, description: "TRUE when this CUSIP is sent for more than one ISIN"}
-      - {name: QUANTITY, data_type: number(38,6), description: "Units held"}
-      - {name: PRICE, data_type: number(38,6), description: "Price per unit in PRICE_CCY"}
+      - {name: QUANTITY, data_type: "number(38,6)", description: "Units held"}
+      - {name: PRICE, data_type: "number(38,6)", description: "Price per unit in PRICE_CCY"}
       - {name: PRICE_CCY, data_type: varchar(3), description: "Pricing currency, ISO 4217"}
-      - {name: FX_RATE_TO_USD, data_type: number(18,6), description: "Rate converting PRICE_CCY to USD"}
-      - {name: MARKET_VALUE_USD, data_type: number(38,2), description: "Market value in USD"}
+      - {name: FX_RATE_TO_USD, data_type: "number(18,6)", description: "Rate converting PRICE_CCY to USD"}
+      - {name: MARKET_VALUE_USD, data_type: "number(38,2)", description: "Market value in USD"}
       - {name: AS_OF_DATE, data_type: date, description: "Business date the export describes"}
       - {name: EXPORTED_AT, data_type: timestamp_tz, description: "When the custodian produced the export (UTC)"}
       - {name: SOURCE_NAME, data_type: varchar(50), description: "Always 'northgate_custodian_2'"}
