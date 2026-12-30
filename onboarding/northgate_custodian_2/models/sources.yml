@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: NORTHGATE_CUSTODIAN_2_BRONZE
+    tables:
+      - name: accounts_raw
+      - name: securities_raw
+      - name: positions_raw

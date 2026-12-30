@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: accounts
+    description: "One row per custodian account (BrightRiver Custody, for Northgate Bank Wealth). Key ACCOUNT_ID."
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: ACCOUNT_ID, data_type: varchar(20), constraints: [{type: not_null}], description: "BrightRiver's account number (primary key)"}
+      - {name: CLIENT_ACCOUNT_REF, data_type: varchar(20), description: "Northgate account number given at account opening"}
+      - {name: ACCOUNT_NAME, data_type: varchar(200), description: "Account title; names the account holder: personal data"}
+      - {name: ACCOUNT_TYPE, data_type: varchar(20), description: "Account type code: INDIVIDUAL, JOINT, TRUST, IRA, ROTH_IRA, CORPORATE"}
+      - {name: BASE_CCY, data_type: varchar(3), description: "Account base currency, ISO 4217"}
+      - {name: OPEN_DATE, data_type: date, description: "Date the account was opened"}
+      - {name: ADVISOR_CODE, data_type: varchar(20), description: "Code of the advisor who serves the account"}
+      - {name: STATUS, data_type: varchar(20), description: "Account status code as the custodian sends it"}
+      - {name: AS_OF_DATE, data_type: date, description: "Business date the export describes"}
+      - {name: EXPORTED_AT, data_type: timestamp_tz, description: "When the custodian produced the export (UTC)"}
+      - {name: SOURCE_NAME, data_type: varchar(50), description: "Always 'northgate_custodian_2'"}
+      - {name: SOURCE_FILE, data_type: varchar(255), description: "Name of the file the row came from"}
+      - {name: LOADED_AT, data_type: timestamp_tz, description: "When the pipeline loaded that file"}
+
+  - name: securities
+    description: "One row per security. Key ISIN (owner decision: ISIN wins; a CUSIP sent for several ISINs is flagged)."
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: ISIN, data_type: varchar(12), constraints: [{type: not_null}], description: "ISIN, the security's identity (primary key)"}
+      - {name: SECURITY_ID, data_type: varchar(20), description: "BrightRiver's own security number"}
+      - {name: CUSIP, data_type: varchar(9), description: "CUSIP as the custodian sends it"}
+      - {name: CUSIP_REVIEW_FLAG, data_type: boolean, description: "TRUE when this CUSIP is sent for more than one ISIN; flagged for review"}
+      - {name: SECURITY_NAME, data_type: varchar(200), description: "Security description"}
+      - {name: ISSUER_NAME, data_type: varchar(200), description: "Issuer"}
+      - {name: ASSET_CLASS, data_type: varchar(30), description: "Asset class code as the custodian sends it"}
+      - {name: COUNTRY, data_type: varchar(2), description: "Country of the security, ISO 3166 alpha-2"}
+      - {name: PRICE_CCY, data_type: varchar(3), description: "Pricing currency, ISO 4217"}
+      - {name: AS_OF_DATE, data_type: date, description: "Business date the export describes"}
+      - {name: EXPORTED_AT, data_type: timestamp_tz, description: "When the custodian produced the export (UTC)"}
+      - {name: SOURCE_NAME, data_type: varchar(50), description: "Always 'northgate_custodian_2'"}
+      - {name: SOURCE_FILE, data_type: varchar(255), description: "Name of the file the row came from"}
+      - {name: LOADED_AT, data_type: timestamp_tz, description: "When the pipeline loaded that file"}
+
+  - name: positions
+    description: "One row per account and security held. Key (ACCOUNT_ID, ISIN)."
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: ACCOUNT_ID, data_type: varchar(20), constraints: [{type: not_null}], description: "Account holding the position; refers to ACCOUNTS"}
+      - {name: ISIN, data_type: varchar(12), constraints: [{type: not_null}], description: "Security held; refers to SECURITIES"}
+      - {name: SECURITY_ID, data_type: varchar(20), description: "BrightRiver's own security number"}
+      - {name: CUSIP, data_type: varchar(9), description: "CUSIP as sent"}
+      - {name: CUSIP_REVIEW_FLAG, data_type: boolean, description: "TRUE when this CUSIP is sent for more than one ISIN"}
+      - {name: QUANTITY, data_type: number(38,6), description: "Units held"}
+      - {name: PRICE, data_type: number(38,6), description: "Price per unit in PRICE_CCY"}
+      - {name: PRICE_CCY, data_type: varchar(3), description: "Pricing currency, ISO 4217"}
+      - {name: FX_RATE_TO_USD, data_type: number(18,6), description: "Rate converting PRICE_CCY to USD"}
+      - {name: MARKET_VALUE_USD, data_type: number(38,2), description: "Market value in USD"}
+      - {name: AS_OF_DATE, data_type: date, description: "Business date the export describes"}
+      - {name: EXPORTED_AT, data_type: timestamp_tz, description: "When the custodian produced the export (UTC)"}
+      - {name: SOURCE_NAME, data_type: varchar(50), description: "Always 'northgate_custodian_2'"}
+      - {name: SOURCE_FILE, data_type: varchar(255), description: "Name of the file the row came from"}
+      - {name: LOADED_AT, data_type: timestamp_tz, description: "When the pipeline loaded that file"}

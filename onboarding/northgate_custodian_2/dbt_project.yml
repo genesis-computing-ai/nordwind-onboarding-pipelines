@@ -1,0 +1,28 @@
+name: northgate_custodian_2
+version: '1.0.0'
+config-version: 2
+profile: northgate_custodian_2
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  source_name: northgate_custodian_2
+  # Every timestamp the custodian sends carries its own zone (Z); the schedule runs in UTC.
+  source_time_zone: UTC
+  # Owner decision 1: ISIN is a security's identity; a CUSIP sent for more than one ISIN is flagged for review.
+  security_identity: isin
+  drop_stage: ANALYTICS_DEV.PIPELINES.NORTHGATE_CUSTODIAN_2_DROP
+  prod_drop_stage: PIPELINES.NORTHGATE_CUSTODIAN_2_DROP
+  file_format: PIPELINES.NORTHGATE_CUSTODIAN_2_CSV
+  file_patterns:
+    accounts_raw: '.*brightriver_accounts_[0-9]{4}-[0-9]{2}-[0-9]{2}[.]csv'
+    securities_raw: '.*brightriver_securities_[0-9]{4}-[0-9]{2}-[0-9]{2}[.]csv'
+    positions_raw: '.*brightriver_positions_[0-9]{4}-[0-9]{2}-[0-9]{2}[.]csv'
+
+models:
+  northgate_custodian_2:
+    +persist_docs:
+      relation: true
+      columns: true
