@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: NORTHGATE_CUSTODIAN_BRONZE
+    description: Every BrightRiver custody file as it landed, one table per feed, every column as text.
+    tables:
+      - name: brightriver_accounts_raw
+        identifier: BRIGHTRIVER_ACCOUNTS_RAW
+      - name: brightriver_securities_raw
+        identifier: BRIGHTRIVER_SECURITIES_RAW
+      - name: brightriver_positions_raw
+        identifier: BRIGHTRIVER_POSITIONS_RAW
