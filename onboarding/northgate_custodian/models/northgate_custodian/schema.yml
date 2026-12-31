@@ -52,11 +52,11 @@ models:
       - {name: ISIN, data_type: varchar, description: "Security held; refers to SECURITIES."}
       - {name: SECURITY_ID, data_type: varchar, description: "Custodian's security number, as the positions file sends it."}
       - {name: CUSIP, data_type: varchar, description: "CUSIP, as the positions file sends it."}
-      - {name: QUANTITY, data_type: number(38,6), description: "Units held."}
-      - {name: PRICE, data_type: number(38,4), description: "Price per unit in PRICE_CCY."}
+      - {name: QUANTITY, data_type: "number(38,6)", description: "Units held."}
+      - {name: PRICE, data_type: "number(38,4)", description: "Price per unit in PRICE_CCY."}
       - {name: PRICE_CCY, data_type: varchar, description: "Currency of PRICE, ISO 4217."}
-      - {name: FX_RATE_TO_USD, data_type: number(18,6), description: "Rate converting PRICE_CCY to USD."}
-      - {name: MARKET_VALUE_USD, data_type: number(38,2), description: "Market value in USD."}
+      - {name: FX_RATE_TO_USD, data_type: "number(18,6)", description: "Rate converting PRICE_CCY to USD."}
+      - {name: MARKET_VALUE_USD, data_type: "number(38,2)", description: "Market value in USD."}
       - {name: AS_OF_DATE, data_type: date, description: "Business date the export describes."}
       - {name: EXPORTED_AT, data_type: timestamp_tz, description: "When the custodian produced the export."}
       - {name: SOURCE_NAME, data_type: varchar, description: "Always 'northgate_custodian'."}
